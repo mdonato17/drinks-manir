@@ -1,5 +1,5 @@
-/* Drinks Manir — service worker (offline) */
-const CACHE = "drinks-manir-v1";
+/* Drinks Manir — service worker (offline + atualização automática) */
+const CACHE = "drinks-manir-v3";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,9 +11,7 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
-  );
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -24,20 +22,38 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+function isHTML(req) {
+  return req.mode === "navigate" ||
+    req.destination === "document" ||
+    (req.headers.get("accept") || "").includes("text/html") ||
+    /\.html(\?|$)/.test(req.url);
+}
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
-  e.respondWith(
-    caches.match(req).then((cached) => {
-      const network = fetch(req).then((res) => {
-        if (res && (res.ok || res.type === "opaque")) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
+
+  if (isHTML(req)) {
+    // páginas: rede primeiro (sempre a versão nova online), cache como reserva offline
+    e.respondWith(
+      fetch(req).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy));
         return res;
-      }).catch(() => cached);
-      // app shell e ícones: cache-first; fontes/externos: rede com fallback ao cache
-      return cached || network;
-    })
-  );
+      }).catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+    );
+  } else {
+    // estáticos (ícones, fontes): cache primeiro, rede de reserva
+    e.respondWith(
+      caches.match(req).then((cached) =>
+        cached || fetch(req).then((res) => {
+          if (res && (res.ok || res.type === "opaque")) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        }).catch(() => cached)
+      )
+    );
+  }
 });
