@@ -9787,7 +9787,7 @@ const D = [
 {"n":"Blue Curaçau Sour","o":"Linha GS Sabores","des":["Tequila","Whisky/Bourbon"],"ext":["GS Blue Curaçau"],"esp":["Clara de ovo"],"fru":["Laranja"],"pf":["Sour","Cítrico"],"met":"Batido","clara":true,"ing":["20 ml Cointreau","25 ml tequila Don Julio ou Jack Daniel's","25 ml preparado GS Blue Curaçau","15–20 ml suco de limão","1 clara de ovo","Gelo"],"pre":"Dry shake, depois com gelo. Coe para taça. Borda de açúcar e rodela de limão.","copo":"Taça martini","desc":"Visual marcante, cítrico e levemente doce."},
 {"n":"Limoncello Cream Sour","o":"Linha GS Sabores","des":["Limoncello"],"ext":["GS Limão Siciliano"],"esp":["Clara de ovo"],"fru":["Limão Siciliano"],"pf":["Sour","Cítrico","Cremoso"],"met":"Batido","clara":true,"ing":["20 ml limoncello cremoso","15 ml Cointreau","25 ml preparado GS Limão Siciliano","15 ml suco de limão (opcional)","1 clara de ovo","Gelo"],"pre":"Dry shake, depois com gelo. Coe para taça coupé. Raspas de limão sobre a espuma.","copo":"Taça coupé","desc":"Meio cremoso, meio sour, textura aveludada."}
 ];
-if(typeof D_IG!=="undefined") D.push(...D_IG);   // receitas da pasta Drinks do Instagram
+if(typeof D_IG!=="undefined") D.unshift(...D_IG);   // receitas da pasta Drinks do Instagram, no topo da carta
 
 /* ============ CONFIG DE FILTROS ============ */
 const FACETS = [
