@@ -1,5 +1,5 @@
 /* Drinks Manir — service worker (offline + atualização automática) */
-const CACHE = "drinks-manir-v4";
+const CACHE = "drinks-manir-v5";
 const SHELL = [
   "./",
   "./index.html",
