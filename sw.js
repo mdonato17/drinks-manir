@@ -1,10 +1,11 @@
 /* Drinks Manir — service worker (offline + atualização automática) */
-const CACHE = "drinks-manir-v3";
+const CACHE = "drinks-manir-v4";
 const SHELL = [
   "./",
   "./index.html",
   "./gerador.html",
   "./manifest.webmanifest",
+  "./apple-touch-icon.png",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-512.png"

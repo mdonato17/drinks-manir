@@ -4,7 +4,7 @@
 
 **O que é:** um app web (PWA, funciona offline e instala no celular) com sua carta de coquetéis — catálogo de 80 drinks filtráveis + um gerador que monta receitas com o que você tem em casa.
 **Tipo:** 💼 Negócio próprio / ferramenta pessoal (usa o catálogo GS Sabores + sua adega).
-**Status agora:** ✅ v2 (27/11/2026): a carta ganhou as receitas da pasta **Drinks** do Instagram (237 receitas de 230 posts, com foto e link do post) + filtro "Ingrediente / sabor" e "Origem"; cada filtro ligado estreita a lista (vodka + maçã = só os que têm os dois).
+**Status agora:** ✅ v3 (29/11/2026): app refeito — filtros vivos (destilado, família, sabor, licores, perfil, ocasião, força, método), **Minha adega** (lista de 242 ingredientes para marcar o que tem; cada drink mostra o que falta ou o que precisa preparar), receita em tela cheia com multiplicador de doses, favoritos e "já fiz", e receita dos 44 xaropes/preparos caseiros. Fonte da tela: `_captura/v3/app.html`; dados montados por `_captura/v3/montar_v3.py` (dicionário de ingredientes em `dic_*.json`, classificação em `cls*.json`, preparos em `preparos.json`). Ícone novo em `_captura/v3/icone.svg`. Pendente: 32 posts de drinks sem receita em lugar nenhum; 32 drinks têm "Preparo sugerido" (o post não trazia o modo de preparo).
 **Próximo passo:** não há um roadmap escrito — o app está "pronto" em v1. Se quiser evoluir, dá pra criar um plano.
 
 ## Onde estão as coisas (pasta plana, ~8 arquivos)
