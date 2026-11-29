@@ -137,7 +137,7 @@
 <body>
 <header>
   <div class="top">
-    <div><p class="kicker">Carta autoral · adega de casa</p><h1>Drinks <em>Manir</em></h1></div>
+    <div><p class="kicker">Carta autoral · adega de casa</p><h1><a id="home" href="#" title="Voltar ao início e limpar filtros" style="color:inherit;text-decoration:none">Drinks <em>Manir</em></a></h1></div>
     <div style="display:flex;gap:8px"><button class="btn" id="openAdega">Minha adega <span id="nAdega" style="opacity:.7;font-weight:500"></span></button><a class="btn gold hide-m" id="goGen" href="gerador.html">Criar drink</a></div>
   </div>
   <div class="tabs" id="tabs"></div>
@@ -69985,6 +69985,15 @@ const DIC={"suco de limão": [213, 0], "gelo": [523, 0], "suco de limão fresco"
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const norm=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function lev(a,b,max){ if(Math.abs(a.length-b.length)>max) return max+1; let p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){ let c=[i],mn=i; for(let j=1;j<=b.length;j++){ c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); if(c[j]<mn)mn=c[j] } if(mn>max) return max+1; p=c } return p[b.length] }
+const SIN={"marshmellow":"marshmallow","chamallow":"marshmallow","whisky":"whiskey","whiskey":"whisky","cafe":"cafe","limao":"limao","sheridans":"sheridan"};
+const fuzzCache=new Map();
+function fuzzWord(w,vocab){ const k=w; if(fuzzCache.has(k)) return fuzzCache.get(k); w=SIN[w]||w; const max=w.length<=3?0:w.length<=6?1:2; const ok=new Set([w]);
+  vocab.forEach(t=>{ if(t.includes(w)) ok.add(t); else if(max&&lev(w,t.slice(0,w.length+max),max)<=max) ok.add(t); else if(max&&lev(w,t,max)<=max) ok.add(t) });
+  fuzzCache.set(k,ok); return ok }
+function hayHas(hay,toks,w,vocab){ if(hay.includes(w)) return true; const ok=fuzzWord(w,vocab); for(const t of toks) if(ok.has(t)) return true; return false }
+let VOCAB=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const IDX={}; ITENS.forEach((it,i)=>IDX[it.n]=i);
@@ -70018,7 +70027,7 @@ function loadD(){
     d.lic=[...new Set(names.filter(x=>x&&(x.c==="Licores"||x.c==="Amargos e vermutes")).map(x=>x.n))];
     if(!d.des.length&&!d.lic.length&&d.forca==="Sem álcool") d.des=["Sem álcool"];
     d.fumoM=d.fumo?[d.fumo.madeira]:[];
-    d.hay=norm([d.n,d.o,d.fam,(d.ing||[]).join(" "),(d.sab||[]).join(" "),names.map(x=>x?x.n:"").join(" ")].join(" "));
+    d.hay=norm([d.n,d.o,d.fam,(d.ing||[]).join(" "),(d.sab||[]).join(" "),names.map(x=>x?x.n:"").join(" "),d.desc||"",d.pre||""].join(" ")); d.toks=new Set(d.hay.split(/[^a-z0-9]+/).filter(t=>t.length>2));
   });
 }
 
@@ -70062,7 +70071,7 @@ function matches(d){
   if(orig!=="Todos"&&d.orig!==orig) return false;
   for(const f of FACETS){const sel=state[f.key]; if(!sel.size) continue; const a=vals(d,f.key);
     const ok=Array.isArray(d[f.key])?[...sel].every(s=>a.includes(s)):[...sel].some(s=>a.includes(s)); if(!ok) return false}
-  if(query&&!query.split(/\s+/).every(w=>d.hay.includes(w))) return false;
+  if(query){ if(!VOCAB){VOCAB=new Set(); D.forEach(x=>x.toks&&x.toks.forEach(t=>VOCAB.add(t)))} if(!query.split(/\s+/).every(w=>hayHas(d.hay,d.toks,w,VOCAB))) return false }
   if(quick.has("fav")&&!favs.has(d.n)) return false;
   if(quick.has("fumo")&&!d.fumo) return false;
   if(quick.has("feito")&&!feitos.has(d.n)) return false;
@@ -70209,7 +70218,7 @@ function useCount(){const c={}; D.forEach(d=>new Set((d.it||[]).filter(e=>e&&e[1
 function drawAdega(){
   const c=useCount(), q=norm($("#qa").value.trim());
   $("#adegaBody").innerHTML=CATS.map(cat=>{
-    let its=ITENS.map((it,i)=>({...it,i,u:c[i]||0})).filter(it=>it.c===cat&&(it.u>0||it.x||it.w||have.has(it.n))&&(!q||norm(it.n).includes(q)));
+    let its=ITENS.map((it,i)=>({...it,i,u:c[i]||0})).filter(it=>it.c===cat&&(it.u>0||it.x||it.w||have.has(it.n))&&(!q||q.split(/\s+/).every(w=>{const h=norm(it.n); return hayHas(h,new Set(h.split(/[^a-z0-9]+/)),w,new Set(ITENS.flatMap(x=>norm(x.n).split(/[^a-z0-9]+/))))})));
     if(!its.length) return ""; its.sort((a,b)=>b.u-a.u||a.n.localeCompare(b.n,"pt"));
     return `<div class="cat"><h3>${esc(cat)}<span>${its.filter(it=>have.has(it.n)).length} de ${its.length}</span></h3><div class="itens">${its.map(it=>`<button class="item" aria-pressed="${have.has(it.n)}" data-n="${esc(it.n)}">${esc(it.n)} <span class="n">${it.u}</span></button>`).join("")}</div></div>`}).join("");
   $$("#adegaBody .item").forEach(b=>b.onclick=()=>{const n=b.dataset.n; have.has(n)?have.delete(n):have.add(n); b.setAttribute("aria-pressed",have.has(n)); stVer++; adegaResumo()});
@@ -70228,6 +70237,11 @@ grid.addEventListener("click",e=>{const c=e.target.closest(".card"); if(c) openD
 new IntersectionObserver(e=>{if(e[0].isIntersecting&&shown<list.length)more()},{rootMargin:"900px"}).observe($("footer"));
 $("#q").addEventListener("input",e=>{query=norm(e.target.value.trim()); render()});
 $("#qa").addEventListener("input",drawAdega);
+$("#home").onclick=e=>{ e.preventDefault();
+  ["#shDrink","#shPrep","#shAdega"].forEach(s=>{ if($(s)) hide(s) });
+  orig="Todos"; sortBy="padrao"; try{localStorage.removeItem("dm_sort")}catch(_){}; if($("#sort")) $("#sort").value="padrao";
+  document.querySelectorAll("[data-orig]").forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.orig==="Todos")));
+  clearAll(); window.scrollTo({top:0,behavior:"smooth"}) };
 $("#sort").onchange=e=>{sortBy=e.target.value; LS.set("dm_sort",sortBy); render()};
 $("#clear").onclick=$("#clear2").onclick=clearAll;
 $("#fopen").onclick=()=>document.body.classList.add("fopen");
