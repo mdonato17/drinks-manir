@@ -33,3 +33,10 @@ Referência de vídeo ou criativo que o Manir mandar pra este projeto **não ent
 ## 🔴 Vigilância Goldratt Toyota (ativa desde 22/07/2026)
 
 Este projeto está sob vigilância contínua do `@goldratt-toyota` — o guardião de fluxo e conformidade de todos os projetos (agente em `~/.claude/agents/goldratt-toyota.md` · regra sempre ligada em `~/.claude/rules/goldratt-toyota.md`). Os 3 momentos valem em toda ação daqui: pré-condições conferidas no INÍCIO, Jidoka (parar a linha) diante de anormalidade DURANTE, inspeção final no FIM antes de qualquer entrega. Entrega não-conforme NÃO segue até sair correção + contramedida. Decisão criativa, aprovação e GO continuam sendo só do Manir.
+
+## Atualização 29/11/2026 (noite) — rodada 2 dos perfis + marshmallow + adega com salvar
+- **No ar (cache v8):** 1.047 drinks, 583 itens na adega, 145 preparos caseiros com receita, 0 linhas sem ml/g (medido pelo `montar_v3.py`).
+- **Entrou:** 565 receitas lidas de 14 perfis de criadores (`_captura/v3/perfis2-p*.json` → `pf5..19.json` → `novos_pf5..19_*.json`); 16 criações da casa com marshmallow (`novos_casa_marshmallow.json`); botão "Salvar alterações" na Minha adega (`patch_adega.py`); ícone com `?v=3`.
+- **Fusão de itens repetidos:** `_captura/v3/fusao2.json` (lido pelo `montar_v3.py`). 10 preparos sem receita na legenda ganharam "Preparo sugerido" em `novos_zz_preparos2.json`.
+- **Não conferido:** doses e preparos marcados "Preparo sugerido" são dos agentes de extração, sem segundo olho. 42 drinks sem família. Busca no Instagram por posts com as garrafas especiais: não feita.
+- **iPhone:** para o ícone novo aparecer, remover o atalho da tela inicial e adicionar de novo pelo Safari.
