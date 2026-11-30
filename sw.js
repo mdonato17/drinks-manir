@@ -1,5 +1,5 @@
 /* Drinks Manir — service worker (offline + atualização automática) */
-const CACHE = "drinks-manir-v15";
+const CACHE = "drinks-manir-v16";
 const SHELL = [
   "./",
   "./index.html",
@@ -33,6 +33,7 @@ function isHTML(req) {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  if (/wikipedia\.org\/w\/api|openfoodfacts\.org\/api/.test(req.url)) return; // buscas do leitor de rótulo: sempre da rede
 
   if (isHTML(req)) {
     // páginas: rede primeiro (sempre a versão nova online), cache como reserva offline
