@@ -18,10 +18,12 @@
   :root{--bg:#15110d;--bg-2:#1d1712;--card:#221a14;--line:#3a2d22;--ink:#f3e9dc;--ink-soft:#bfae99;--ink-faint:#8a7965;
     --gold:#d39a4c;--gold-soft:#3b2c18;--ok:#7fb069;--warn:#e0a13a;--bad:#e2664f;--shadow:0 16px 36px -22px rgba(0,0,0,.8)}
   *{box-sizing:border-box} html,body{margin:0}
+  body.trava{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   body{background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
   button{font-family:inherit}
   header{padding:calc(16px + env(safe-area-inset-top)) 16px 8px;max-width:1240px;margin:0 auto}
   .top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .menu{display:flex;gap:8px}
   .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 4px}
   h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(32px,7vw,52px);line-height:1;margin:0;letter-spacing:-.02em}
   h1 em{font-style:italic;font-weight:500;color:var(--gold)}
@@ -40,7 +42,7 @@
   .quick{display:flex;gap:6px;margin:10px 0 0;overflow-x:auto;scrollbar-width:none}
   .count{font-size:13px;color:var(--ink-soft);margin:10px 0 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
   .count b{color:var(--gold)}
-  .count select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px}
+  .count select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 28px 7px 10px;font:inherit;font-size:13px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
   .banner[hidden]{display:none}
   .banner{margin:12px 0 0;background:var(--gold-soft);border:1px solid #5a4322;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:14px}
   .wrap{max-width:1240px;margin:0 auto;padding:6px 16px 40px;display:grid;grid-template-columns:280px 1fr;gap:22px}
@@ -83,7 +85,7 @@
   footer{max-width:1240px;margin:0 auto;padding:10px 16px 40px;font-size:12.5px;color:var(--ink-faint)}
   .ftog{display:none}
   /* folhas (tela cheia) */
-  .sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;transform:translateY(100%);transition:transform .26s ease;visibility:hidden}
+  .sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .26s ease;visibility:hidden}
   .sheet.on{transform:none;visibility:visible}
   .sh-in{max-width:760px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
   .sh-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
@@ -132,16 +134,18 @@
   @media (max-width:860px){
     .wrap{grid-template-columns:1fr}
     .ftog{display:inline-flex}
-    aside{position:fixed;inset:0;z-index:30;background:var(--bg);max-height:none;padding:calc(14px + env(safe-area-inset-top)) 16px 96px;transform:translateY(100%);transition:transform .26s ease;visibility:hidden}
+    aside{position:fixed;inset:0;z-index:30;background:var(--bg);align-self:stretch;height:100%;max-height:none;display:flex;flex-direction:column;overflow:hidden;padding:calc(14px + env(safe-area-inset-top)) 0 0;transform:translateY(100%);transition:transform .26s ease;visibility:hidden}
+    #filters{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 24px}
     body.fopen aside{transform:none;visibility:visible}
-    .aside-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .aside-head{display:flex;justify-content:space-between;align-items:center;flex:none;padding:0 16px 8px}
     .aside-head h2{font-family:"Fraunces",serif;margin:0;font-size:24px}
-    .aside-foot{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:none;gap:8px;z-index:31}
-    body.fopen .aside-foot{display:flex}
+    .aside-foot{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:8px}
     .aside-foot .btn{flex:1;justify-content:center}
     .grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
     .card h3{font-size:17px}
     .hide-m{display:none}
+    .top{flex-direction:column;align-items:stretch;gap:12px}
+    .menu .btn{flex:1 1 auto;justify-content:center;padding:11px 8px}
   }
   @media (min-width:861px){.aside-foot{display:none}}
 </style>
@@ -150,7 +154,7 @@
 <header>
   <div class="top">
     <div><p class="kicker">Carta autoral · adega de casa</p><h1><a id="home" href="#" title="Voltar ao início e limpar filtros" style="color:inherit;text-decoration:none">Drinks <em>Manir</em></a></h1></div>
-    <div style="display:flex;gap:8px"><button class="btn" id="openSyr">Xaropes</button><button class="btn" id="openAdega">Minha adega <span id="nAdega" style="opacity:.7;font-weight:500"></span></button><a class="btn gold hide-m" id="goGen" href="gerador.html">Criar drink</a></div>
+    <div class="menu"><button class="btn" id="openSyr">Xaropes</button><button class="btn" id="openAdega">Minha adega <span id="nAdega" style="opacity:.7;font-weight:500"></span></button><a class="btn gold" id="goGen" href="gerador.html">Criar drink</a></div>
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="tools">
@@ -77741,7 +77745,7 @@ function matches(d){
 }
 const expanded={};
 function buildFilters(base){
-  const host=$("#filters"); host.innerHTML="";
+  const host=$("#filters"), lado=host.parentElement, y1=host.scrollTop, y2=lado.scrollTop; host.innerHTML="";
   FACETS.forEach(f=>{
     const c={}; base.forEach(d=>vals(d,f.key).forEach(v=>c[v]=(c[v]||0)+1));
     state[f.key].forEach(v=>{if(!(v in c))c[v]=0});
@@ -77770,6 +77774,7 @@ function buildFilters(base){
       m.onclick=()=>{expanded[f.key]=!expanded[f.key]; f.open=true; buildFilters(base)}; det.appendChild(m)}
     det.addEventListener("toggle",()=>f.open=det.open); host.appendChild(det);
   });
+  host.scrollTop=y1; lado.scrollTop=y2;
 }
 
 /* ---------- lista ---------- */
@@ -77906,8 +77911,11 @@ function openPrep(name){ const p=PREP[name]; if(!p) return;
   $("#bTenho").onclick=()=>{have.has(name)?have.delete(name):have.add(name); saveAdega(); stVer++; openPrep(name); if(cur) drawDrink(); if($("#shSyr").classList.contains("on")) drawSyr()};
   show("#shPrep");
 }
-const show=s=>{$(s).classList.add("on"); $(s).scrollTop=0; document.body.style.overflow="hidden"};
-const hide=s=>{$(s).classList.remove("on"); if(!$$(".sheet.on").length) document.body.style.overflow=""};
+let travaY=0; function trava(){ const b=document.body, on=b.classList.contains("fopen")||$$(".sheet.on").length>0, ja=b.classList.contains("trava");
+  if(on&&!ja){ travaY=window.scrollY; b.style.top=-travaY+"px"; b.classList.add("trava") }
+  else if(!on&&ja){ b.classList.remove("trava"); b.style.top=""; window.scrollTo(0,travaY) } }
+const show=s=>{$(s).classList.add("on"); $(s).scrollTop=0; trava()};
+const hide=s=>{$(s).classList.remove("on"); trava()};
 
 /* ---------- minha adega ---------- */
 function useCount(){const c={}; D.forEach(d=>new Set((d.it||[]).filter(e=>e&&e[1]!==1).map(e=>e[0])).forEach(i=>c[i]=(c[i]||0)+1)); return c}
@@ -77940,8 +77948,8 @@ $("#home").onclick=e=>{ e.preventDefault();
   clearAll(); window.scrollTo({top:0,behavior:"smooth"}) };
 $("#sort").onchange=e=>{sortBy=e.target.value; LS.set("dm_sort",sortBy); render()};
 $("#clear").onclick=$("#clear2").onclick=clearAll;
-$("#fopen").onclick=()=>document.body.classList.add("fopen");
-$("#fclose").onclick=$("#fdone").onclick=()=>{document.body.classList.remove("fopen"); window.scrollTo({top:0})};
+$("#fopen").onclick=()=>{document.body.classList.add("fopen"); trava()};
+$("#fclose").onclick=$("#fdone").onclick=()=>{document.body.classList.remove("fopen"); trava(); window.scrollTo(0,0)};
 $("#openAdega").onclick=$("#bannerBtn").onclick=openAdega;
 $("#adegaClose").onclick=()=>{ saveAdega(); adegaAntes=new Set(have); stVer++; closeAdega() };
 

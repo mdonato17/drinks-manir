@@ -40,3 +40,9 @@ Este projeto está sob vigilância contínua do `@goldratt-toyota` — o guardi�
 - **Fusão de itens repetidos:** `_captura/v3/fusao2.json` (lido pelo `montar_v3.py`). 10 preparos sem receita na legenda ganharam "Preparo sugerido" em `novos_zz_preparos2.json`.
 - **Não conferido:** doses e preparos marcados "Preparo sugerido" são dos agentes de extração, sem segundo olho. 42 drinks sem família. Busca no Instagram por posts com as garrafas especiais: não feita.
 - **iPhone:** para o ícone novo aparecer, remover o atalho da tela inicial e adicionar de novo pelo Safari.
+
+## Atualização 12/12/2026 — celular (cache v19)
+- **Filtro não rolava no celular:** o painel herdava `align-self:start` do layout de computador e crescia até 3.129 px, sem nada para rolar; o toque passava para a página de trás. Agora só a lista do meio rola, "Fechar" e "Ver drinks" ficam fixos, e a página de trás trava (`trava()` em `app.html`, vale também para as folhas).
+- **"Criar drink" voltou ao celular** (tinha a classe `hide-m`). Os 3 botões do topo têm linha própria.
+- Entre 29/11 e 30/11 entraram também: busca tolerante a erro, filtro de sabor em 14 tópicos, Adaptar receita, Fotografar rótulo, Xaropes, preparo em passos. Cada um tem o seu `_captura/v3/patch_*.py`.
+- Fonte da tela: `_captura/v3/app.html` (nunca editar o `index.html`, que é gerado por `montar_v3.py`).
