@@ -77677,10 +77677,12 @@ addEventListener("pagehide",()=>{ if(adegaOn()||have.size) saveAdega() }); docum
 
 /* ---------- drinks (carta + criações do Gerador) ---------- */
 function limpa(l){return l.trim().replace(/^[\d\s.,\/½¼¾–-]+(ml|g|kg|l|oz|cl|dash(es)?|gotas?|colher(es)?( de (sopa|chá|bar|café))?|x[ií]caras?|unidades?|fatias?|rodelas?|folhas?|ramos?|cubos?|pitadas?|doses?|partes?|barspoon|pedaços?|raminhos?|lances?)?(?![a-zà-ú])\s*(de |da |do )?/i,"").trim().toLowerCase()}
+let SABS=null;
 function customDrinks(){
   return LS.get("dm_carta",[]).map((x,i)=>{
-    const it=(x.ing||[]).map(l=>{const e=DIC[limpa(l)];return e&&e[0]>=0?[e[0],e[1]||0]:null});
-    return {id:"c"+i,n:x.n,o:"Minha criação",orig:"Minhas criações",img:"",ig:"",des:[],lic:[],fam:"Criação própria",forca:"",oca:[],sab:x.fru||[],pf:x.pf||[],met:x.met||"",copo:x.copo||"",ing:x.ing||[],pre:x.pre||"",desc:x.desc||"",it,custom:true};
+    const it=x.itn?x.itn.map(e=>e&&IDX[e[0]]!=null?[IDX[e[0]],e[1]||0]:null):(x.ing||[]).map(l=>{const e=DIC[limpa(l)];return e&&e[0]>=0?[e[0],e[1]||0]:null});
+    const tx=" "+norm((x.ing||[]).filter(l=>!/para decorar/.test(l)).join(" ")).replace(/[^a-z0-9]+/g," ")+" ", sab=x.itn?[...(SABS=SABS||new Set(D0.flatMap(d=>d.sab||[])))].filter(s=>tx.includes(" "+norm(s).replace(/[^a-z0-9]+/g," ")+" ")).slice(0,6):(x.fru||[]);
+    return {id:"c"+i,n:x.n,o:"Minha criação",orig:"Minhas criações",img:"",ig:"",des:[],lic:[],fam:"Criação própria",forca:x.forca||"",oca:[],sab,pf:x.pf||[],passos:x.passos||null,fumo:x.fumo||null,met:x.met||"",copo:x.copo||"",ing:x.ing||[],pre:x.pre||"",desc:x.desc||"",it,custom:true};
   });
 }
 let D=[];

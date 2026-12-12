@@ -46,3 +46,11 @@ Este projeto está sob vigilância contínua do `@goldratt-toyota` — o guardi�
 - **"Criar drink" voltou ao celular** (tinha a classe `hide-m`). Os 3 botões do topo têm linha própria.
 - Entre 29/11 e 30/11 entraram também: busca tolerante a erro, filtro de sabor em 14 tópicos, Adaptar receita, Fotografar rótulo, Xaropes, preparo em passos. Cada um tem o seu `_captura/v3/patch_*.py`.
 - Fonte da tela: `_captura/v3/app.html` (nunca editar o `index.html`, que é gerado por `montar_v3.py`).
+
+## Atualização 12/12/2026 — "Criar com os meus ingredientes" (cache v21, publicado)
+- Pedido do Manir: digitar os ingredientes, o app reconhecer (mesmo fora do portal) e montar a receita em ml ou g, com ou sem defumado. Motor próprio, grátis, escolhido por ele.
+- Fonte: `_captura/motor/` → `juntar.py` (junta as listas `kb_*.json` + `ajustes.json` em `kb.json`, 1.220 ingredientes, 631 fora do portal) · `motor.js` (reconhece, equilibra açúcar/ácido/álcool, 3 versões, fumaça, passos) · `tela.js/.css/.html` · `montar_gerador.py` (embute tudo no `gerador.html`, entre marcadores).
+- Provas: `node teste.js 2000` (6.000 receitas sorteadas, 0 problema) e `node auditoria_final.js` (200 combinações na versão embutida, 176 com item fora do portal, 0 problema).
+- Na carta: `_captura/v3/patch_motor.py` faz a criação salva chegar com passos, fumaça, força e sabores. Os filtros antigos do gerador também passaram a usar só ml e g.
+- **Ingrediente fora da base (pedido do Manir, 12/12):** `_captura/motor/web.js` procura sozinho na Wikipédia (português, depois inglês), descobre o tipo, o sabor e o teor alcoólico quando o texto diz, e a receita sai direto. Barra o que a Wikipédia dá como tóxico (mamona, ackee, espirradeira), remédio e o que não é de beber. Só pergunta quando não acha com certeza (ex.: baobá, Dolly). Fica guardado em `dm_ing_meus`. Teste: `node web_teste.js "jiló, zacapa"`.
+- Tela testada em tamanho de iPhone em dois navegadores (WebKit e Chromium), 0 erro. Não testado no aparelho do Manir. **As doses são calculadas, ninguém provou.**
