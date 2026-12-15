@@ -47,6 +47,13 @@ Este projeto está sob vigilância contínua do `@goldratt-toyota` — o guardi�
 - Entre 29/11 e 30/11 entraram também: busca tolerante a erro, filtro de sabor em 14 tópicos, Adaptar receita, Fotografar rótulo, Xaropes, preparo em passos. Cada um tem o seu `_captura/v3/patch_*.py`.
 - Fonte da tela: `_captura/v3/app.html` (nunca editar o `index.html`, que é gerado por `montar_v3.py`).
 
+## Atualização 15/12/2026 — 50+ drinks por destilado (cache v22, publicado)
+- **No ar:** 1.958 drinks · 255 com sugestão de defumação · 106 na aba nova "Mixologia premiada" (receitas de Difford's Guide, Punch, Imbibe, Avuá, Leblon e outras, com botão "Ver a fonte").
+- **Destilados de base, todos com 50 ou mais** (medido pelo `_captura/v3/contar.py`): tequila blanco 220 · gin 206 · vodka 152 · bourbon 136 · rum branco 111 · cachaça 94 · reposado 83 · rum escuro 74 · pisco 70 · mezcal 67 · rye 67 · absinto 65 · escocês 63 · conhaque 63 · rum com especiarias 62 · irlandês 61 · calvados 60 · vodka de baunilha 57 · cachaça envelhecida 57 · rum de coco 56. **Abaixo de 50:** bananinha (17) e saborizados (tequila de coco, vodka de lima etc.).
+- **Ordens do dono (12 e 15/12):** nenhuma foto de comida (fica sem capa: lista em `_captura/v3/sem_capa.json`) · **sem guirial** · **sem caipirinhas** (qualquer nome com "caipi" é barrado no `montar_v3.py`) · priorizar defumados · preferir mixologistas renomados.
+- **Fontes novas no Instagram:** theeducatedbarfly, highproofpreacher, stevethebartender, thecraftycocktail (defumados), moodymixologist, the_shadow_bartender, apartment_bartender, trufflesontherocks, eusouotato, felipegg_, lpbartender, cachacaseleta, barsolpisco, piscoporton, jamesonwhiskey, tullamoredew, novofogo.
+- **Receita repetida** (mesmos itens e medidas em outro post) sai sozinha na montagem: 24 removidas.
+
 ## Atualização 12/12/2026 — "Criar com os meus ingredientes" (cache v21, publicado)
 - Pedido do Manir: digitar os ingredientes, o app reconhecer (mesmo fora do portal) e montar a receita em ml ou g, com ou sem defumado. Motor próprio, grátis, escolhido por ele.
 - Fonte: `_captura/motor/` → `juntar.py` (junta as listas `kb_*.json` + `ajustes.json` em `kb.json`, 1.220 ingredientes, 631 fora do portal) · `motor.js` (reconhece, equilibra açúcar/ácido/álcool, 3 versões, fumaça, passos) · `tela.js/.css/.html` · `montar_gerador.py` (embute tudo no `gerador.html`, entre marcadores).
