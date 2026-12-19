@@ -47,6 +47,10 @@ Este projeto está sob vigilância contínua do `@goldratt-toyota` — o guardi�
 - Entre 29/11 e 30/11 entraram também: busca tolerante a erro, filtro de sabor em 14 tópicos, Adaptar receita, Fotografar rótulo, Xaropes, preparo em passos. Cada um tem o seu `_captura/v3/patch_*.py`.
 - Fonte da tela: `_captura/v3/app.html` (nunca editar o `index.html`, que é gerado por `montar_v3.py`).
 
+## Atualização 19/12/2026 — busca da carta corrigida (cache v23, publicado)
+- Defeito: "Pera" trazia drinks sem pera, porque a busca achava pedaço de palavra ("esPERA", "temPERAtura") e lia também a descrição e o preparo, com erro de 1 letra liberado em palavra curta.
+- Agora (`buscaTem` em `_captura/v3/app.html`, aplicado por `patch_busca.py`): palavra inteira ou plural, só nome, ingredientes, itens e sabores; acento livre; português e inglês (pera/pear, maçã/apple, pêssego/peach etc.); erro de digitação só em palavra com 5 letras ou mais. Medido: pera 50 drinks, 0 sem pera; Pêra = Pera.
+
 ## Atualização 15/12/2026 — 50+ drinks por destilado (cache v22, publicado)
 - **No ar:** 1.958 drinks · 255 com sugestão de defumação · 106 na aba nova "Mixologia premiada" (receitas de Difford's Guide, Punch, Imbibe, Avuá, Leblon e outras, com botão "Ver a fonte").
 - **Destilados de base, todos com 50 ou mais** (medido pelo `_captura/v3/contar.py`): tequila blanco 220 · gin 206 · vodka 152 · bourbon 136 · rum branco 111 · cachaça 94 · reposado 83 · rum escuro 74 · pisco 70 · mezcal 67 · rye 67 · absinto 65 · escocês 63 · conhaque 63 · rum com especiarias 62 · irlandês 61 · calvados 60 · vodka de baunilha 57 · cachaça envelhecida 57 · rum de coco 56. **Abaixo de 50:** bananinha (17) e saborizados (tequila de coco, vodka de lima etc.).
