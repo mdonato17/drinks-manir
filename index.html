@@ -179,7 +179,7 @@
   </aside>
   <main><div class="activebar" id="activebar"></div><div class="grid" id="grid"></div></main>
 </div>
-<footer>Receitas da sua pasta <b>Drinks</b> do Instagram (crédito e link de cada criador na receita), da carta GS Sabores e das suas criações no Gerador. Cada filtro ligado estreita a lista. Tudo fica salvo neste aparelho.</footer>
+<footer><span style="opacity:.6">Versão 24 · </span>Receitas da sua pasta <b>Drinks</b> do Instagram (crédito e link de cada criador na receita), da carta GS Sabores e das suas criações no Gerador. Cada filtro ligado estreita a lista. Tudo fica salvo neste aparelho.</footer>
 
 <div class="sheet" id="shDrink"><div class="sh-in" id="drinkBody"></div></div>
 <div class="sheet" id="shPrep" style="z-index:50"><div class="sh-in" id="prepBody"></div></div>
@@ -144003,7 +144003,7 @@ $("#adegaSave").onclick=()=>{ saveAdega(); adegaAntes=new Set(have); if(!LS.get(
 $("#goGen").onclick=e=>{e.preventDefault(); goCreate()};
 addEventListener("focus",()=>{const n=LS.get("dm_carta",[]).length; if(n!==D.filter(d=>d.custom).length){loadD(); render()}});
 loadD(); render();
-if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));
 </script>
 </body>
 </html>
