@@ -143541,6 +143541,13 @@ function fuzzWord(w,vocab){ const k=w; if(fuzzCache.has(k)) return fuzzCache.get
   fuzzCache.set(k,ok); return ok }
 function hayHas(hay,toks,w,vocab){ if(hay.includes(w)) return true; const ok=fuzzWord(w,vocab); for(const t of toks) if(ok.has(t)) return true; return false }
 let VOCAB=null;
+/* busca da carta: palavra inteira, plural, portugues e ingles; erro de 1 letra so com 5+ letras */
+const BIL=[["pera","pear"],["maca","apple"],["pessego","peach"],["cereja","cherry"],["amora","blackberry"],["framboesa","raspberry"],["morango","strawberry"],["mirtilo","blueberry"],["manga","mango"],["coco","coconut"],["abacaxi","pineapple"],["melancia","watermelon"],["melao","melon"],["maracuja","passionfruit","passion"],["laranja","orange"],["tangerina","mandarin","tangerine"],["toranja","grapefruit"],["limao","lime","lemon"],["figo","fig"],["ameixa","plum"],["uva","grape"],["romã","pomegranate"],["roma","pomegranate"],["banana","banana"],["abobora","pumpkin"],["canela","cinnamon"],["gengibre","ginger"],["hortela","mint"],["manjericao","basil"],["alecrim","rosemary"],["mel","honey"],["cafe","coffee","espresso"],["baunilha","vanilla"],["chocolate","cacau","cocoa"],["pimenta","pepper"],["jalapeno","jalapenos"],["pepino","cucumber"],["lavanda","lavender"],["hibisco","hibiscus"],["caramelo","caramel"],["amendoim","peanut"],["defumado","smoked","smoky","defumar","fumaca"]];
+const BILM=new Map(); BIL.forEach(g=>g.forEach(w=>BILM.set(norm(w),g.map(norm))));
+const buscaCache=new Map();
+function buscaAlts(w){ if(buscaCache.has(w)) return buscaCache.get(w); w=SIN[w]||w; const base=w.length>3&&/s$/.test(w)?w.slice(0,-1):w; const out=new Set([w,base,base+"s",base+"es"]); [w,base].forEach(x=>(BILM.get(x)||[]).forEach(y=>{out.add(y);out.add(y+"s")})); const r=[...out]; buscaCache.set(w,r); return r }
+function buscaTem(toks,w){ if(!w) return true; const alts=buscaAlts(w); const max=w.length>=9?2:w.length>=5?1:0;
+  for(const t of toks){ if(alts.includes(t)) return true; if(w.length>=4&&t.startsWith(w)&&t.length<=w.length+3) return true; if(max&&Math.abs(t.length-w.length)<=max&&t[0]===w[0]&&lev(w,t,max)<=max) return true } return false }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 try{(JSON.parse(localStorage.getItem("dm_itens_extra")||"[]")).forEach(x=>{if(x&&x.n&&!ITENS.some(i=>i.n===x.n)) ITENS.push({n:x.n,c:x.c||"Outros",w:1,meu:1})})}catch(e){}
@@ -143582,6 +143589,7 @@ function loadD(){
     if(!d.des.length&&!d.lic.length&&d.forca==="Sem álcool") d.des=["Sem álcool"];
     d.fumoM=d.fumo?[d.fumo.madeira]:[];
     d.hay=norm([d.n,d.o,d.fam,(d.ing||[]).join(" "),(d.sab||[]).join(" "),names.map(x=>x?x.n:"").join(" "),d.desc||"",d.pre||""].join(" ")); d.toks=new Set(d.hay.split(/[^a-z0-9]+/).filter(t=>t.length>2));
+    d.bt=new Set(norm([d.n,d.o,d.fam,(d.ing||[]).join(" "),(d.sab||[]).join(" "),names.map(x=>x?x.n:"").join(" ")].join(" ")).split(/[^a-z0-9]+/).filter(t=>t.length>1));
   });
 }
 
@@ -143627,7 +143635,7 @@ function matches(d){
   if(orig!=="Todos"&&d.orig!==orig) return false;
   for(const f of FACETS){const sel=state[f.key]; if(!sel.size) continue; const a=vals(d,f.key);
     const ok=Array.isArray(d[f.key])?[...sel].every(s=>a.includes(s)):[...sel].some(s=>a.includes(s)); if(!ok) return false}
-  if(query){ if(!VOCAB){VOCAB=new Set(); D.forEach(x=>x.toks&&x.toks.forEach(t=>VOCAB.add(t)))} if(!query.split(/\s+/).every(w=>hayHas(d.hay,d.toks,w,VOCAB))) return false }
+  if(query){ if(!query.split(/\s+/).every(w=>buscaTem(d.bt,w))) return false }
   if(quick.has("fav")&&!favs.has(d.n)) return false;
   if(quick.has("fumo")&&!d.fumo) return false;
   if(quick.has("feito")&&!feitos.has(d.n)) return false;
