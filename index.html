@@ -179,7 +179,7 @@
   </aside>
   <main><div class="activebar" id="activebar"></div><div class="grid" id="grid"></div></main>
 </div>
-<footer><span style="opacity:.6">Versão 25 · </span>Receitas da sua pasta <b>Drinks</b> do Instagram (crédito e link de cada criador na receita), da carta GS Sabores e das suas criações no Gerador. Cada filtro ligado estreita a lista. Tudo fica salvo neste aparelho.</footer>
+<footer><span style="opacity:.6">Versão 26 · </span>Receitas da sua pasta <b>Drinks</b> do Instagram (crédito e link de cada criador na receita), da carta GS Sabores e das suas criações no Gerador. Cada filtro ligado estreita a lista. Tudo fica salvo neste aparelho.</footer>
 
 <div class="sheet" id="shDrink"><div class="sh-in" id="drinkBody"></div></div>
 <div class="sheet" id="shPrep" style="z-index:50"><div class="sh-in" id="prepBody"></div></div>
@@ -144080,6 +144080,25 @@ $("#goGen").onclick=e=>{e.preventDefault(); goCreate()};
 addEventListener("focus",()=>{const n=LS.get("dm_carta",[]).length; if(n!==D.filter(d=>d.custom).length){loadD(); render()}});
 loadD(); render();
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));
+/* aviso de instalar: aparece so no navegador, nunca no app ja instalado */
+(function(){
+  const inst=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(inst||LS.get("dm_inst_fechado",0)) return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  let pedido=null;
+  const b=document.createElement("div"); b.id="instalar";
+  b.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--bg-2);border:1px solid var(--gold);border-radius:16px;padding:14px 14px 12px;box-shadow:var(--shadow);color:var(--ink);font-size:14px;line-height:1.4;max-width:520px;margin:0 auto";
+  const fechar=()=>{b.remove(); LS.set("dm_inst_fechado",1)};
+  const mostrar=html=>{ b.innerHTML=html; document.body.appendChild(b); b.querySelector("[data-x]").onclick=fechar; const i=b.querySelector("[data-i]"); if(i) i.onclick=async()=>{ if(!pedido) return; pedido.prompt(); const r=await pedido.userChoice; pedido=null; if(r.outcome==="accepted") fechar() } };
+  const x='<button data-x class="btn" style="padding:6px 10px;font-size:13px">Agora não</button>';
+  if(ios){
+    mostrar('<b style="color:var(--gold)">Instale o Drinks Manir no seu iPhone</b><div style="margin:6px 0 10px;color:var(--ink-soft)">No Safari, toque em <b style="color:var(--ink)">Compartilhar</b> <svg width="16" height="18" viewBox="0 0 16 18" style="vertical-align:-3px" fill="none" stroke="#d39a4c" stroke-width="1.6"><path d="M8 11V1M4.5 4.5 8 1l3.5 3.5"/><path d="M5 7H2v10h12V7h-3"/></svg> e depois em <b style="color:var(--ink)">Adicionar à Tela de Início</b>. O app aparece junto dos outros, com ícone próprio.</div><div style="display:flex;justify-content:flex-end">'+x+'</div>');
+  } else {
+    addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); pedido=e;
+      mostrar('<b style="color:var(--gold)">Instale o Drinks Manir</b><div style="margin:6px 0 10px;color:var(--ink-soft)">Fica na tela do celular como um app, e abre mesmo sem internet.</div><div style="display:flex;gap:8px;justify-content:flex-end">'+x+'<button data-i class="btn gold" style="padding:6px 12px;font-size:13px">Instalar</button></div>') });
+  }
+  addEventListener("appinstalled",fechar);
+})();
 </script>
 </body>
 </html>
